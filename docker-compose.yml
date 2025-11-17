@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # ML Server (Flask + TensorFlow)
+  ml-server:
+    build:
+      context: ./ml_server
+      dockerfile: Dockerfile
+    container_name: lung-cancer-ml-server
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+    volumes:
+      - ./ml_server/model:/app/model
+    networks:
+      - lung-cancer-network
+    restart: unless-stopped
+
+  # Backend Server (Node.js + Express)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: lung-cancer-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - ML_SERVER_URL=http://ml-server:5000
+      - CORS_ORIGIN=https://triakshi.tech
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - ml-server
+    networks:
+      - lung-cancer-network
+    restart: unless-stopped
+
+  # Frontend (React + Vite)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=https://api.triakshi.tech
+    container_name: lung-cancer-frontend
+    ports:
+      - "5173:80"
+    networks:
+      - lung-cancer-network
+    restart: unless-stopped
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: lung-cancer-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/sites-enabled:/etc/nginx/sites-enabled
+      - ./nginx/ssl:/etc/nginx/ssl
+      - ./nginx/logs:/var/log/nginx
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - lung-cancer-network
+    restart: unless-stopped
+
+networks:
+  lung-cancer-network:
+    driver: bridge

@@ -1,0 +1,23 @@
+{
+  "name": "lung-cancer-detection-system",
+  "version": "1.0.0",
+  "description": "Full-stack lung cancer detection system with AI-powered analysis",
+  "author": "Bhagaban Paul",
+  "license": "ISC",
+  "scripts": {
+    "setup": "powershell -ExecutionPolicy Bypass -File setup.ps1",
+    "start": "powershell -ExecutionPolicy Bypass -File start-all.ps1",
+    "backend": "cd backend && npm start",
+    "frontend": "cd frontend && npm run dev",
+    "ml-server": "cd ml_server && python model_server.py"
+  },
+  "keywords": [
+    "lung-cancer",
+    "detection",
+    "machine-learning",
+    "tensorflow",
+    "react",
+    "flask",
+    "medical-imaging"
+  ]
+}

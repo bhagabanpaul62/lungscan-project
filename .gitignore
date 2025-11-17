@@ -1,0 +1,71 @@
+# Ignore node_modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Ignore environment files
+.env
+.env.local
+.env.production
+.env.development
+*.env
+
+# Ignore uploads
+uploads/*
+!uploads/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Ignore build outputs
+dist/
+build/
+*.log
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Ignore SSL certificates
+nginx/ssl/*
+!nginx/ssl/.gitkeep
+*.pem
+*.crt
+*.key
+
+# Ignore logs
+logs/
+*.log
+nginx/logs/*
+!nginx/logs/.gitkeep
+
+# Ignore Docker volumes
+.dockerignore
+
+# Ignore test files
+tempCodeRunnerFile.py
+test-*.js
+list-models.js
+
+# Ignore ML model (too large - use Git LFS or external storage)
+# ml_server/model/*.h5
+
+# Ignore temporary files
+tmp/
+temp/
+.cache/

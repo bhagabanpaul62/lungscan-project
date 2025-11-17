@@ -1,0 +1,1 @@
+ssh -i "C:\Users\bhaga\OneDrive\Desktop\final_year_project\lungscan-key.pem" lungscan@74.225.172.170
